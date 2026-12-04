@@ -18,7 +18,8 @@ Its NetEase music player also relies on Java Sound output, which can fail with `
 
 ## NetEase Music Playback
 
-- Only on Android, decodes cached MP3 files using the JLayer library bundled with PVPUtils and streams PCM through Minecraft's OpenAL sound engine.
+- Only on Android, decodes cached MP3 files and buffered network streams using the JLayer library bundled with PVPUtils and streams PCM through Minecraft's OpenAL sound engine.
+- Handles both legacy and executor-based player construction, including players recreated for buffered seeking, without depending on generated lambda names.
 - Supports playback, pause/resume, seeking, volume changes, and PVPUtils's existing song queue and repeat controls.
 - Seeking scans MP3 frames without decoding the whole preceding track, then decodes a short preroll before the requested position.
 - Playback volume is controlled by PVPUtils and Minecraft's Master slider, independently of the Music and Jukebox/Note Blocks sliders.

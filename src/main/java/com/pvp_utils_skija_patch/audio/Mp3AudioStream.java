@@ -13,6 +13,7 @@ import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
@@ -31,8 +32,12 @@ public final class Mp3AudioStream implements AudioStream {
     private volatile boolean paused;
 
     public Mp3AudioStream(File file, long startMs) throws IOException {
+        this(new FileInputStream(file), startMs);
+    }
+
+    public Mp3AudioStream(InputStream input, long startMs) throws IOException {
         this.startMs = Math.max(0L, startMs);
-        bitstream = new Bitstream(new BufferedInputStream(new FileInputStream(file)));
+        bitstream = new Bitstream(new BufferedInputStream(input));
         encodedBytes = Math.max(0, bitstream.header_pos());
         try {
             if (!loadFrame()) {

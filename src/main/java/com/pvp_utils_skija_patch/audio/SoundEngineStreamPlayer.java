@@ -14,6 +14,9 @@ import net.minecraft.resources.Identifier;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.util.concurrent.ExecutorService;
+import java.util.logging.Logger;
 
 public final class SoundEngineStreamPlayer extends StreamPlayer {
     private File file;
@@ -25,6 +28,25 @@ public final class SoundEngineStreamPlayer extends StreamPlayer {
 
     public SoundEngineStreamPlayer() {
         SkijaPatchMod.LOGGER.info("[PVPUtils-Fix] NetEase music playback uses Minecraft's sound engine");
+    }
+
+    public SoundEngineStreamPlayer(Logger logger, ExecutorService audioExecutor, ExecutorService eventExecutor) {
+        super(logger, audioExecutor, eventExecutor);
+        SkijaPatchMod.LOGGER.info("[PVPUtils-Fix] NetEase music playback uses Minecraft's sound engine");
+    }
+
+    @Override
+    public synchronized void open(InputStream input) throws StreamPlayerException {
+        Mp3AudioStream stream;
+        try {
+            stream = new Mp3AudioStream(input, 0L);
+        } catch (IOException exception) {
+            throw new StreamPlayerException(exception);
+        }
+        stop();
+        file = null;
+        preparedStream = stream;
+        playbackStatus = Status.OPENED;
     }
 
     @Override
